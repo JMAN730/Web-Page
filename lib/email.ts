@@ -24,7 +24,7 @@ async function sendViaResend({ to, subject, text, replyTo }: SendEmailParams): P
     const { Resend } = await import('resend');
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      from: 'SoftBase Labs <onboarding@resend.dev>', // TODO: replace with verified domain when ready (e.g. hello@softbaselabs.com)
+      from: 'SoftBase Labs <hello@softbaselabs.com>',
       to,
       subject,
       text,
