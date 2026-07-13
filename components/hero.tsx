@@ -124,14 +124,6 @@ export function Hero() {
             <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Button>
           <Button
-            size="lg"
-            variant="outline"
-            onClick={() => scrollToSection("packages")}
-            className="border-border text-foreground hover:bg-secondary rounded-full px-8 py-6 text-base"
-          >
-            View Traditional Packages
-          </Button>
-          <Button
             asChild
             size="lg"
             variant="outline"

@@ -13,17 +13,17 @@ const faqs = [
   {
     question: "How long does it take to build my website?",
     answer:
-      "It depends on the package. A Starter site typically takes 2–4 days, while Growth and Pro builds take a bit longer as we add custom design, integrations, and extra pages. We'll give you a clear timeline before we start.",
+      "Timelines depend on the scope, design, integrations, and number of pages. We'll give you a clear schedule before we start.",
   },
   {
-    question: "What's the difference between the one-time and monthly options?",
+    question: "How does the monthly website program work?",
     answer:
-      "The one-time price gets your website built and delivered. The monthly option lowers the upfront cost and includes ongoing hosting, maintenance, and support so your site stays fast, secure, and up to date.",
+      "Your website build has no upfront development cost. You pay $100 per month for hosting, maintenance, and support, with a three-month minimum commitment.",
   },
   {
-    question: "Do you offer custom packages?",
+    question: "Can you tailor the website to my business?",
     answer:
-      "Absolutely. Our packages are a starting point — contact us and tell us exactly what you need and we can tailor it exactly for your business.",
+      "Absolutely. Tell us what your business needs and we'll tailor the website, features, and support around your goals.",
   },
   {
     question: "Will my website work on mobile?",
@@ -33,12 +33,12 @@ const faqs = [
   {
     question: "Do you handle SEO?",
     answer:
-      "Yes. Every package includes SEO setup, and our Pro package and Sponsored SEO upgrade go further with advanced optimization to help you rank higher and get found.",
+      "Yes. Every website includes an SEO foundation, and our Sponsored SEO upgrade adds advanced optimization to help you rank higher and get found.",
   },
   {
     question: "What happens after my site launches?",
     answer:
-      "Pro includes 2 weeks of free post-launch support. On monthly plans we handle ongoing updates and maintenance. Either way, we're here whenever you need changes or have questions.",
+      "We provide ongoing updates, maintenance, and support so your site stays fast, secure, and current. We're also here whenever you need changes or have questions.",
   },
 ]
 
