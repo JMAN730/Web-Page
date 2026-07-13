@@ -28,7 +28,7 @@ async function sendViaResend({ to, subject, text, replyTo }: SendEmailParams): P
       to,
       subject,
       text,
-      reply_to: replyTo,
+      replyTo,
     });
     if (error) {
       console.error('[email:resend] send failed', { to, subject, error: error.message });
