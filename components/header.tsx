@@ -23,14 +23,17 @@ const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) =
   const targetId = href.replace("#", "")
   const element = document.getElementById(targetId)
   if (element) {
-    element.scrollIntoView({ behavior: "smooth", block: "start" })
+    element.scrollIntoView({
+      behavior: targetId === "pricing" ? "auto" : "smooth",
+      block: "start",
+    })
   }
 }
 
 const scrollToApply = () => {
   const element = document.getElementById("pricing")
   if (element) {
-    element.scrollIntoView({ behavior: "smooth", block: "start" })
+    element.scrollIntoView({ behavior: "auto", block: "start" })
   }
 }
 

@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useRef } from "react"
 
-const scrollToSection = (id: string) => {
+const scrollToSection = (id: string, behavior: ScrollBehavior = "smooth") => {
   const element = document.getElementById(id)
   if (element) {
-    element.scrollIntoView({ behavior: "smooth", block: "start" })
+    element.scrollIntoView({ behavior, block: "start" })
   }
 }
 
@@ -117,7 +117,7 @@ export function Hero() {
         >
           <Button
             size="lg"
-            onClick={() => scrollToSection("pricing")}
+            onClick={() => scrollToSection("pricing", "auto")}
             className="bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:opacity-90 rounded-full px-8 py-6 text-base group shadow-[0_0_40px_-10px_rgba(168,85,247,0.6)]"
           >
             Apply For A Free Website
