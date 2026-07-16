@@ -4,40 +4,40 @@ import { Analytics } from '@vercel/analytics/next'
 import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const _geist = Geist({ subsets: ['latin'] })
+const _geistMono = Geist_Mono({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://softbaselabs.com'),
-  title: 'SoftBaseLabs | Beautiful Converting Websites',
-  description: 'We design and develop stunning, high-converting websites that elevate your brand and drive results. Serving local businesses across the US.',
+  title: 'Softbase Labs | Web, Apps & Automation',
+  description: 'Softbase Labs designs and engineers high-performance websites, applications, CRMs, and AI-powered automations for growing businesses.',
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: 'SoftBaseLabs | Beautiful Converting Websites',
-    description: 'We design and develop stunning, high-converting websites that elevate your brand and drive results.',
+    title: 'Softbase Labs | Web, Apps & Automation',
+    description: 'High-performance websites, applications, CRMs, and AI-powered automations built for growth.',
     url: 'https://softbaselabs.com',
-    siteName: 'SoftBaseLabs',
+    siteName: 'Softbase Labs',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SoftBaseLabs | Beautiful Converting Websites',
-    description: 'We design and develop stunning, high-converting websites that elevate your brand and drive results.',
+    title: 'Softbase Labs | Web, Apps & Automation',
+    description: 'High-performance websites, applications, CRMs, and AI-powered automations built for growth.',
   },
 }
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'SoftBaseLabs',
-  description: 'Digital design and development agency crafting high-converting websites for local businesses.',
+  name: 'Softbase Labs',
+  description: 'Digital product studio building high-performance websites, applications, CRMs, and AI-powered automations.',
   url: 'https://softbaselabs.com',
   email: 'softbaselabs@gmail.com',
   foundingDate: '2023',
-  serviceType: ['Web Design', 'Web Development', 'E-Commerce', 'SEO & Analytics', 'Branding', 'Speed Optimization'],
+  serviceType: ['Web Design', 'Web Development', 'App Development', 'Product Design', 'Automation and AI', 'SEO and Analytics'],
   areaServed: 'United States',
 }
 
