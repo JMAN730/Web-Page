@@ -161,6 +161,7 @@
   --sbl-shadow: 0 34px 80px -38px rgba(0, 0, 0, 0.82);
   --sbl-width: 1240px;
   --sbl-gutter: clamp(20px, 5vw, 80px);
+
   background: var(--sbl-void);
   color: var(--sbl-ink);
   isolation: isolate;
@@ -775,6 +776,12 @@
   animation: sbl-marquee 80s linear infinite;
   display: flex;
   width: max-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbl-trust-track {
+    animation-play-state: paused;
+  }
 }
 
 .sbl-logo {

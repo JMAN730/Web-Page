@@ -4,7 +4,6 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
-  Bot,
   Check,
   ChevronDown,
   Clock3,
@@ -12,13 +11,10 @@ import {
   Gauge,
   Globe2,
   FlaskConical,
-  Layers3,
   Mail,
   MapPin,
   Menu,
-  MonitorSmartphone,
   Palette,
-  Search,
   ShieldCheck,
   Sprout,
   Star,
@@ -74,46 +70,6 @@ const projects = [
   },
 ]
 
-const services = [
-  {
-    title: "Web Development",
-    description: "Fast, scalable websites and platforms engineered to load instantly and turn attention into action.",
-    tags: ["Next.js", "React", "Headless CMS"],
-    icon: Code2,
-  },
-  {
-    title: "App Development",
-    description: "Thoughtful web and mobile products with strong foundations, useful interfaces, and room to scale.",
-    tags: ["Web apps", "Mobile apps", "APIs"],
-    icon: MonitorSmartphone,
-  },
-  {
-    title: "Product Design",
-    description: "Distinctive brands and interfaces that make complex products feel clear, credible, and easy to use.",
-    tags: ["UI/UX", "Brand identity", "Design systems"],
-    icon: Palette,
-  },
-  {
-    title: "Automation & AI",
-    description: "Practical automations and AI workflows that remove busywork and help your team operate faster.",
-    tags: ["AI integration", "Chatbots", "Workflows"],
-    icon: Bot,
-    featured: true,
-  },
-  {
-    title: "SEO & Analytics",
-    description: "A search-ready foundation and clear performance data that help visibility compound over time.",
-    tags: ["Technical SEO", "Analytics", "A/B testing"],
-    icon: Search,
-  },
-  {
-    title: "Care & Optimization",
-    description: "Ongoing monitoring, maintenance, and conversion improvements that keep your digital presence sharp.",
-    tags: ["Maintenance", "CRO", "Monitoring"],
-    icon: Gauge,
-  },
-]
-
 const industries = [
   "Landscaping",
   "Contractors",
@@ -131,24 +87,6 @@ const processSteps = [
   ["03", "Build", "We engineer a fast, responsive product with a clean foundation and thoughtful interactions."],
   ["04", "Launch", "We test the full experience, connect the essentials, and launch with confidence."],
   ["05", "Grow", "We support, optimize, and evolve the product as your business and opportunities expand."],
-]
-
-const reviews = [
-  {
-    quote: "They listened to what we actually needed and delivered on time. Our new site is getting us good leads.",
-    initials: "EL",
-    role: "Owner, Elite Landscape",
-  },
-  {
-    quote: "Softbase Labs listened to exactly what I needed and delivered something beautiful. New members tell me they signed up because of how professional we look online.",
-    initials: "SL",
-    role: "Owner, Smith Landscaping",
-  },
-  {
-    quote: "They took our outdated website and turned it into something we are actually proud to show off. The booking system has saved us hours every week.",
-    initials: "SF",
-    role: "Slick Fades Barbershop",
-  },
 ]
 
 const trustedLogos = [
@@ -225,6 +163,8 @@ function Brand({ compact = false }: { compact?: boolean }) {
 function Header({ onQuote }: { onQuote: () => void }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const menuButtonRef = useState<HTMLButtonElement | null>(null)[0]
+  const drawerRef = useState<HTMLElement | null>(null)[0]
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 24)
@@ -238,7 +178,43 @@ function Header({ onQuote }: { onQuote: () => void }) {
     return () => document.body.classList.remove("sbl-lock-scroll")
   }, [drawerOpen])
 
-  const closeDrawer = () => setDrawerOpen(false)
+  useEffect(() => {
+    if (!drawerOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeDrawer()
+      } else if (event.key === "Tab") {
+        const drawer = drawerRef
+        if (!drawer) return
+        const focusableElements = drawer.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+        const firstElement = focusableElements[0]
+        const lastElement = focusableElements[focusableElements.length - 1]
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault()
+          lastElement?.focus()
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault()
+          firstElement?.focus()
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+
+    const firstFocusable = drawerRef?.querySelector<HTMLElement>('button, [href]')
+    firstFocusable?.focus()
+
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [drawerOpen, drawerRef])
+
+  const closeDrawer = () => {
+    setDrawerOpen(false)
+    menuButtonRef?.focus()
+  }
 
   return (
     <>
@@ -249,7 +225,12 @@ function Header({ onQuote }: { onQuote: () => void }) {
             <div className="sbl-nav__group">
               <a href="#services">Services <ChevronDown size={14} /></a>
               <div className="sbl-nav__menu">
-                {services.map((service) => <a href="#services" key={service.title}>{service.title}</a>)}
+                <a href="#services">Web Development</a>
+                <a href="#services">App Development</a>
+                <a href="#services">Product Design</a>
+                <a href="#services">Automation & AI</a>
+                <a href="#services">SEO & Analytics</a>
+                <a href="#services">Care & Optimization</a>
               </div>
             </div>
             <a href="#industries">Industries</a>
@@ -261,11 +242,11 @@ function Header({ onQuote }: { onQuote: () => void }) {
             <a className="sbl-email" href="mailto:softbaselabs@gmail.com"><Mail size={15} />softbaselabs@gmail.com</a>
             <QuoteButton compact onClick={onQuote} />
           </div>
-          <button aria-expanded={drawerOpen} aria-label="Open navigation" className="sbl-menu-button" onClick={() => setDrawerOpen(true)} type="button"><Menu size={26} /></button>
+          <button aria-expanded={drawerOpen} aria-label="Open navigation" className="sbl-menu-button" onClick={() => setDrawerOpen(true)} ref={(el) => { if (el) (menuButtonRef as any) = el }} type="button"><Menu size={26} /></button>
         </div>
       </header>
       <div aria-hidden={!drawerOpen} className={drawerOpen ? "sbl-scrim sbl-scrim--open" : "sbl-scrim"} onClick={closeDrawer} />
-      <aside aria-hidden={!drawerOpen} className={drawerOpen ? "sbl-drawer sbl-drawer--open" : "sbl-drawer"}>
+      <aside aria-hidden={!drawerOpen} aria-modal={drawerOpen} className={drawerOpen ? "sbl-drawer sbl-drawer--open" : "sbl-drawer"} ref={(el) => { if (el) (drawerRef as any) = el }} role="dialog">
         <button aria-label="Close navigation" className="sbl-drawer__close" onClick={closeDrawer} type="button"><X size={20} /></button>
         <Brand />
         <nav aria-label="Mobile navigation" className="sbl-drawer__nav">
@@ -286,12 +267,14 @@ function Hero({ onQuote }: { onQuote: () => void }) {
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (paused) return
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (paused || prefersReducedMotion) return
     const rotation = window.setInterval(() => setActiveProject((current) => (current + 1) % projects.length), 4200)
     return () => window.clearInterval(rotation)
   }, [paused])
 
   const project = projects[activeProject]
+  const nextProjectIndex = (activeProject + 1) % projects.length
 
   return (
     <section className="sbl-hero" id="top">
@@ -310,20 +293,20 @@ function Hero({ onQuote }: { onQuote: () => void }) {
             <span><strong>Built for growth</strong> · Fully custom · Fast by default</span>
           </div>
         </div>
-        <div className="sbl-showcase" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="sbl-showcase" onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <div className="sbl-browser">
             <div className="sbl-browser__bar">
               <span className="sbl-browser__dots"><i /><i /><i /></span>
               <span className="sbl-browser__url"><ShieldCheck size={12} />{project.site}</span>
             </div>
             <div className="sbl-browser__screen">
-              {projects.map((item, index) => (
-                <Image alt={`${item.name} website by Softbase Labs`} className={index === activeProject ? "sbl-browser__shot sbl-browser__shot--active" : "sbl-browser__shot"} fill key={item.site} priority={index === 0} sizes="(max-width: 860px) 86vw, 520px" src={item.image} unoptimized />
-              ))}
+              <Image alt={`${projects[activeProject].name} website by Softbase Labs`} className="sbl-browser__shot sbl-browser__shot--active" fill key={projects[activeProject].site} priority sizes="(max-width: 860px) 86vw, 520px" src={projects[activeProject].image} />
+              {nextProjectIndex !== activeProject && <Image alt={`${projects[nextProjectIndex].name} website by Softbase Labs`} className="sbl-browser__shot" fill key={projects[nextProjectIndex].site} sizes="(max-width: 860px) 86vw, 520px" src={projects[nextProjectIndex].image} />}
             </div>
           </div>
           <p className="sbl-showcase__caption"><span /> <strong>{project.name}</strong> · {project.category}</p>
           <p className="sbl-performance"><Zap size={14} />conversion-focused build <b>FAST</b><strong>Softbase Labs</strong></p>
+          <button aria-label={paused ? "Resume carousel" : "Pause carousel"} aria-pressed={paused} onClick={() => setPaused(!paused)} style={{ position: "absolute", bottom: "10px", right: "10px", background: "rgba(23, 19, 31, 0.92)", border: "1px solid var(--sbl-line-strong)", borderRadius: "8px", color: "var(--sbl-ink)", padding: "8px 12px", fontSize: "0.75rem", cursor: "pointer" }} type="button">{paused ? "Resume" : "Pause"}</button>
         </div>
       </div>
     </section>
@@ -331,45 +314,18 @@ function Hero({ onQuote }: { onQuote: () => void }) {
 }
 
 function TrustWall() {
+  const [marqueeHovered, setMarqueeHovered] = useState(false)
   const logos = Array.from({ length: 6 }, () => trustedLogos).flat()
   return (
     <section aria-label="Selected Softbase Labs clients" className="sbl-trust-wall">
       <p>SELECTED WORK FOR AMBITIOUS LOCAL BUSINESSES</p>
-      <div className="sbl-trust-track">
+      <div className="sbl-trust-track" onFocus={() => setMarqueeHovered(true)} onBlur={() => setMarqueeHovered(false)} onMouseEnter={() => setMarqueeHovered(true)} onMouseLeave={() => setMarqueeHovered(false)} style={{ animationPlayState: marqueeHovered ? "paused" : "running" }}>
         {logos.map((logo, index) => <Fragment key={`${logo.key}-${index}`}>{logo.node}</Fragment>)}
       </div>
     </section>
   )
 }
 
-function Services({ onQuote }: { onQuote: () => void }) {
-  return (
-    <section className="sbl-section" id="services">
-      <div className="sbl-container">
-        <SectionHeading eyebrow="SERVICES" title="Web, apps, design & automation — all under one roof." copy="One flexible team for strategy, product design, engineering, automation, launch, and growth." />
-        <div className="sbl-services-grid">
-          {services.map((service) => {
-            const ServiceIcon = service.icon
-            return (
-              <button className="sbl-service-card" key={service.title} onClick={onQuote} type="button">
-                <span className="sbl-service-card__icon"><ServiceIcon size={22} /></span>
-                <span className="sbl-service-card__title"><h3>{service.title}</h3>{service.featured ? <small>MOST REQUESTED</small> : null}</span>
-                <span className="sbl-service-card__description">{service.description}</span>
-                <span className="sbl-service-card__tags">{service.tags.join(" · ")}</span>
-                <ArrowRight className="sbl-service-card__arrow" size={19} />
-              </button>
-            )
-          })}
-        </div>
-        <article className="sbl-service-callout">
-          <span className="sbl-service-card__icon"><Layers3 size={22} /></span>
-          <div><h3>Not sure what your project needs?</h3><p>Tell us where you are trying to go and we will recommend the clearest route.</p></div>
-          <QuoteButton compact onClick={onQuote} />
-        </article>
-      </div>
-    </section>
-  )
-}
 
 function SectionHeading({ copy, eyebrow, title }: { copy: string; eyebrow: string; title: string }) {
   return (
@@ -455,37 +411,7 @@ function Discovery({ onQuote }: { onQuote: () => void }) {
   )
 }
 
-function Work() {
-  return (
-    <section className="sbl-section sbl-section--light" id="work">
-      <div className="sbl-container">
-        <SectionHeading eyebrow="OUR WORK" title="Digital products built to do a job." copy="Responsive, fast, and designed around real customer behavior — a selection of recent Softbase Labs work." />
-        <div className="sbl-work-grid">
-          {projects.map((project) => (
-            <a className="sbl-work-card" href={project.href} key={project.name} rel={project.href.startsWith("http") ? "noreferrer" : undefined} target={project.href.startsWith("http") ? "_blank" : undefined}>
-              <div className="sbl-work-card__image"><Image alt={`${project.name} website by Softbase Labs`} fill sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 33vw" src={project.image} unoptimized /></div>
-              <div className="sbl-work-card__meta"><span>{project.category}</span><h3>{project.name}</h3><p>{project.description}</p><b>{project.href.startsWith("http") ? "Visit website" : "Start a similar project"} <ArrowRight size={16} /></b></div>
-            </a>
-          ))}
-        </div>
-        <p className="sbl-work-cta"><Link className="sbl-button" href="/book">Book a project call <ArrowRight size={18} /></Link></p>
-      </div>
-    </section>
-  )
-}
 
-function Reviews() {
-  return (
-    <section className="sbl-section">
-      <div className="sbl-container">
-        <SectionHeading eyebrow="CLIENT FEEDBACK" title="Built together. Remembered for results." copy="Straightforward collaboration and digital work our clients are proud to put in front of customers." />
-        <div className="sbl-reviews-grid">
-          {reviews.map((review) => <blockquote className="sbl-review" key={review.role}><div className="sbl-review__stars">{Array.from({ length: 5 }, (_, index) => <Star fill="currentColor" key={index} size={15} />)}</div><p>“{review.quote}”</p><footer><span>{review.initials}</span><cite>{review.role}<small>Softbase Labs client</small></cite></footer></blockquote>)}
-        </div>
-      </div>
-    </section>
-  )
-}
 
 interface InquiryFormProps {
   compact?: boolean
@@ -512,19 +438,24 @@ function InquiryForm({ compact = false, onSuccess }: InquiryFormProps) {
     }
 
     setSubmitting(true)
-    const result = await sendContactInquiryAction({ name, email, company: company || undefined, message: `${service ? `Project type: ${service}\n\n` : ""}${details}` })
-    setSubmitting(false)
+    try {
+      const result = await sendContactInquiryAction({ name, email, company: company || undefined, message: `${service ? `Project type: ${service}\n\n` : ""}${details}` })
 
-    if (!result.success) {
-      toast.error(result.error || "Something went wrong. Please email us directly.")
-      return
+      if (!result.success) {
+        toast.error(result.error || "Something went wrong. Please email us directly.")
+        return
+      }
+
+      form.reset()
+      setSubmitted(true)
+      toast.success("Message sent. We will reply within 24 hours.")
+      window.setTimeout(() => setSubmitted(false), 3500)
+      onSuccess?.()
+    } catch (error) {
+      toast.error("Something went wrong. Please email us directly.")
+    } finally {
+      setSubmitting(false)
     }
-
-    form.reset()
-    setSubmitted(true)
-    toast.success("Message sent. We will reply within 24 hours.")
-    window.setTimeout(() => setSubmitted(false), 3500)
-    onSuccess?.()
   }
 
   return (
@@ -571,21 +502,60 @@ function Contact({ onQuote }: { onQuote: () => void }) {
 }
 
 function QuoteModal({ onClose, open }: { onClose: () => void; open: boolean }) {
+  const modalRef = useState<HTMLDivElement | null>(null)[0]
+  const triggerRef = useState<HTMLElement | null>(null)[0]
+
   useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") onClose() }
-    if (open) window.addEventListener("keydown", closeOnEscape)
-    return () => window.removeEventListener("keydown", closeOnEscape)
-  }, [onClose, open])
+    if (!open) return
+
+    if (document.activeElement instanceof HTMLElement) {
+      (triggerRef as any) = document.activeElement
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose()
+      } else if (event.key === "Tab") {
+        const modal = modalRef
+        if (!modal) return
+        const focusableElements = modal.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+        const firstElement = focusableElements[0]
+        const lastElement = focusableElements[focusableElements.length - 1]
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault()
+          lastElement?.focus()
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault()
+          firstElement?.focus()
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+
+    const firstFocusable = modalRef?.querySelector<HTMLElement>('button, input')
+    firstFocusable?.focus()
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown)
+      if (triggerRef instanceof HTMLElement) {
+        triggerRef.focus()
+      }
+    }
+  }, [onClose, open, modalRef, triggerRef])
 
   if (!open) return null
 
   return (
-    <div aria-modal="true" className="sbl-modal" onMouseDown={onClose} role="dialog">
+    <div aria-labelledby="quote-modal-title" aria-modal="true" className="sbl-modal" onMouseDown={onClose} ref={(el) => { if (el) (modalRef as any) = el }} role="dialog">
       <div className="sbl-modal__card" onMouseDown={(event) => event.stopPropagation()}>
         <button aria-label="Close project form" className="sbl-modal__close" onClick={onClose} type="button"><X size={21} /></button>
         <aside className="sbl-modal__aside">
-          <p className="sbl-eyebrow">LET’S BUILD SOMETHING</p>
-          <h2>Start a project.</h2>
+          <p className="sbl-eyebrow">LET'S BUILD SOMETHING</p>
+          <h2 id="quote-modal-title">Start a project.</h2>
           <p>One accountable partner for strategy, design, development, automation, and growth.</p>
           <ul className="sbl-contact-details">
             <li><Check size={18} /><span><strong>Clear recommendations</strong><small>Built around your goals, not a generic package.</small></span></li>
@@ -600,29 +570,6 @@ function QuoteModal({ onClose, open }: { onClose: () => void; open: boolean }) {
   )
 }
 
-function Footer() {
-  const footerColumns = [
-    ["SERVICES", ["Web Development", "App Development", "Product Design", "Automation & AI", "SEO & Analytics"]],
-    ["INDUSTRIES", ["Landscaping", "Contractors", "Restaurants", "Home Services", "Startups"]],
-    ["EXPLORE", ["Our Work", "Process", "Free Website", "Blog", "Book a Call"]],
-  ] as const
-
-  return (
-    <footer className="sbl-footer">
-      <div className="sbl-footer__top">
-        <div className="sbl-footer__brand">
-          <Brand />
-          <p>Web, apps, design, automation, and growth systems for businesses ready to move forward.</p>
-          <a href="mailto:softbaselabs@gmail.com"><Mail size={16} />softbaselabs@gmail.com</a>
-        </div>
-        <div className="sbl-footer__links">
-          {footerColumns.map(([title, links]) => <div key={title}><h3>{title}</h3>{links.map((link) => <a href={link === "Blog" ? "/blog" : link === "Book a Call" ? "/book" : link === "Our Work" ? "#work" : link === "Process" ? "#process" : link === "Free Website" ? "#pricing" : "#contact"} key={link}>{link}</a>)}</div>)}
-        </div>
-      </div>
-      <div className="sbl-footer__bottom"><span>© {new Date().getFullYear()} Softbase Labs. All rights reserved.</span><span>Beautifully engineered for real business outcomes.</span></div>
-    </footer>
-  )
-}
 
 export function SoftbaseHome() {
   const [quoteOpen, setQuoteOpen] = useState(false)
@@ -633,18 +580,14 @@ export function SoftbaseHome() {
   }, [quoteOpen])
 
   return (
-    <main className="sbl-page">
+    <>
       <Header onQuote={() => setQuoteOpen(true)} />
       <Hero onQuote={() => setQuoteOpen(true)} />
       <TrustWall />
-      <Services onQuote={() => setQuoteOpen(true)} />
       <Difference onQuote={() => setQuoteOpen(true)} />
       <Discovery onQuote={() => setQuoteOpen(true)} />
-      <Work />
-      <Reviews />
       <Contact onQuote={() => setQuoteOpen(true)} />
-      <Footer />
       <QuoteModal onClose={() => setQuoteOpen(false)} open={quoteOpen} />
-    </main>
+    </>
   )
 }
