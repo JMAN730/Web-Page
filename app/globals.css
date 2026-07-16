@@ -225,9 +225,9 @@
 
 .sbl-header {
   backdrop-filter: blur(18px);
-  background: rgba(12, 10, 22, 0.9);
-  border-bottom: 1px solid var(--sbl-line);
-  color: #f1eff8;
+  background: rgba(5, 5, 5, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #fafafa;
   padding-inline: var(--sbl-gutter);
   position: sticky;
   top: 0;
@@ -236,8 +236,8 @@
 }
 
 .sbl-header--scrolled {
-  background: rgba(12, 10, 22, 0.97);
-  border-bottom-color: rgba(176, 150, 230, 0.2);
+  background: rgba(5, 5, 5, 0.97);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
   box-shadow: 0 18px 45px -30px rgba(0, 0, 0, 0.9);
 }
 
@@ -254,43 +254,28 @@
 
 .sbl-brand {
   align-items: center;
+  color: #fff;
   display: inline-flex;
-  font-size: 1.3rem;
-  font-weight: 760;
-  gap: 10px;
-  letter-spacing: -0.035em;
+  font-size: 1.5rem;
+  font-weight: 850;
+  gap: 6px;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.28);
   white-space: nowrap;
 }
 
-.sbl-brand b {
-  color: var(--sbl-ink-dim);
-  font-weight: 650;
-}
-
-.sbl-brand__mark {
-  align-items: center;
-  background: var(--sbl-brand);
-  border-radius: 10px;
-  box-shadow: 0 10px 28px -10px rgba(112, 70, 192, 0.9);
-  color: #fff;
-  display: inline-flex;
-  font-size: 0.7rem;
-  font-weight: 850;
-  height: 34px;
-  justify-content: center;
-  letter-spacing: -0.08em;
-  transform: rotate(-4deg);
-  width: 34px;
+.sbl-brand__icon {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+  flex-shrink: 0;
 }
 
 .sbl-brand--compact {
-  font-size: 1.17rem;
+  font-size: 1.38rem;
 }
 
-.sbl-brand--compact .sbl-brand__mark {
-  border-radius: 9px;
-  height: 31px;
-  width: 31px;
+.sbl-brand--compact .sbl-brand__icon {
+  height: 22px;
+  width: 22px;
 }
 
 .sbl-nav,
@@ -311,19 +296,19 @@
 .sbl-nav__group > a,
 .sbl-nav > a {
   align-items: center;
-  border-radius: 999px;
+  color: #a1a1aa;
   display: inline-flex;
-  font-size: 0.91rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   gap: 0.45em;
   padding: 0.55em 0.92em;
-  transition: color 0.2s, background 0.2s;
+  transition: color 0.2s;
   white-space: nowrap;
 }
 
 .sbl-nav__group > a:hover,
 .sbl-nav > a:hover {
-  background: rgba(112, 70, 192, 0.17);
+  color: #fafafa;
 }
 
 .sbl-nav__menu {
@@ -381,12 +366,18 @@
 .sbl-email,
 .sbl-drawer__email {
   align-items: center;
-  color: var(--sbl-ink-dim);
+  color: #a1a1aa;
   display: inline-flex;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   gap: 7px;
+  transition: color 0.2s;
   white-space: nowrap;
+}
+
+.sbl-email:hover,
+.sbl-drawer__email:hover {
+  color: #fafafa;
 }
 
 .sbl-email svg,
@@ -640,16 +631,18 @@
 
 .sbl-browser {
   background: #0d0a15;
-  border: 1px solid rgba(176, 150, 230, 0.28);
-  border-radius: 18px;
-  box-shadow: 0 30px 58px -22px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  box-shadow:
+    0 50px 100px -30px rgba(0, 0, 0, 0.9),
+    0 0 90px -20px rgba(112, 70, 192, 0.28);
   overflow: hidden;
-  transform: rotateY(-7deg) rotateX(1deg);
+  transform: rotate(2.5deg);
   transition: transform 0.5s var(--sbl-ease);
 }
 
 .sbl-showcase:hover .sbl-browser {
-  transform: rotateY(0) rotateX(0) scale(1.02);
+  transform: rotate(0) scale(1.02);
 }
 
 .sbl-browser__bar {
@@ -693,7 +686,7 @@
 
 .sbl-browser__screen {
   background: var(--sbl-void);
-  height: 300px;
+  height: 380px;
   overflow: hidden;
   position: relative;
 }
@@ -779,25 +772,97 @@
 
 .sbl-trust-track {
   align-items: center;
-  animation: sbl-marquee 28s linear infinite;
+  animation: sbl-marquee 80s linear infinite;
   display: flex;
-  gap: 24px;
   width: max-content;
 }
 
-.sbl-trust-track span {
+.sbl-logo {
   align-items: center;
-  color: rgba(241, 239, 248, 0.58);
+  color: rgba(241, 239, 248, 0.52);
   display: inline-flex;
-  font-size: 1rem;
-  font-weight: 700;
-  gap: 10px;
-  min-width: 210px;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+  margin-right: 96px;
   white-space: nowrap;
 }
 
-.sbl-trust-track svg {
-  color: var(--sbl-magenta);
+.sbl-logo b,
+.sbl-logo small {
+  display: block;
+}
+
+.sbl-logo--stacked {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.sbl-logo--stacked svg {
+  margin-bottom: 2px;
+}
+
+.sbl-logo--stacked b {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.sbl-logo--stacked small {
+  font-size: 0.5rem;
+  letter-spacing: 0.4em;
+}
+
+.sbl-logo--condensed b {
+  font-size: 1.4rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.sbl-logo--condensed small {
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.46em;
+}
+
+.sbl-logo--mark {
+  flex-direction: row;
+  gap: 9px;
+}
+
+.sbl-logo--mark b {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sbl-logo--spaced b {
+  font-size: 1.32rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  margin-left: 0.3em;
+}
+
+.sbl-logo--spaced small {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.62em;
+  margin-left: 0.62em;
+}
+
+.sbl-logo--italic {
+  font-style: italic;
+}
+
+.sbl-logo--italic b {
+  font-size: 1.18rem;
+  font-weight: 850;
+  letter-spacing: 0.01em;
+}
+
+.sbl-logo--italic small {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
 }
 
 @keyframes sbl-marquee {
@@ -1852,8 +1917,7 @@
   .sbl-browser__screen { height: 220px; }
   .sbl-showcase__caption,
   .sbl-performance { font-size: 0.63rem; margin-left: 0; }
-  .sbl-trust-track { gap: 10px; }
-  .sbl-trust-track span { font-size: 0.86rem; min-width: 185px; }
+  .sbl-logo { margin-right: 52px; }
   .sbl-services-grid,
   .sbl-work-grid,
   .sbl-industries-grid { grid-template-columns: 1fr; }

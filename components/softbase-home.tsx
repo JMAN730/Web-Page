@@ -11,6 +11,7 @@ import {
   Code2,
   Gauge,
   Globe2,
+  FlaskConical,
   Layers3,
   Mail,
   MapPin,
@@ -19,13 +20,14 @@ import {
   Palette,
   Search,
   ShieldCheck,
-  Sparkles,
+  Sprout,
   Star,
+  TreePine,
   TrendingUp,
   X,
   Zap,
 } from "lucide-react"
-import { FormEvent, useEffect, useState } from "react"
+import { FormEvent, Fragment, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { sendContactInquiryAction } from "@/lib/email"
 
@@ -149,7 +151,54 @@ const reviews = [
   },
 ]
 
-const trustedNames = ["Elite Landscaping", "Trull Contracting", "Smith Lawnscapes", "Omi Sushi", "Kabba Mobile"]
+const trustedLogos = [
+  {
+    key: "elite",
+    node: (
+      <span className="sbl-logo sbl-logo--stacked">
+        <TreePine aria-hidden="true" size={14} />
+        <b>ELITE</b>
+        <small>LANDSCAPING</small>
+      </span>
+    ),
+  },
+  {
+    key: "trull",
+    node: (
+      <span className="sbl-logo sbl-logo--condensed">
+        <b>TRULL</b>
+        <small>CONTRACTING</small>
+      </span>
+    ),
+  },
+  {
+    key: "smith",
+    node: (
+      <span className="sbl-logo sbl-logo--mark">
+        <Sprout aria-hidden="true" size={19} />
+        <b>Smith Lawnscapes</b>
+      </span>
+    ),
+  },
+  {
+    key: "omi",
+    node: (
+      <span className="sbl-logo sbl-logo--spaced">
+        <b>OMI</b>
+        <small>SUSHI</small>
+      </span>
+    ),
+  },
+  {
+    key: "kabba",
+    node: (
+      <span className="sbl-logo sbl-logo--italic">
+        <b>KABBA</b>
+        <small>MOBILE</small>
+      </span>
+    ),
+  },
+]
 
 interface QuoteButtonProps {
   compact?: boolean
@@ -167,8 +216,8 @@ function QuoteButton({ compact = false, onClick }: QuoteButtonProps) {
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <span className={compact ? "sbl-brand sbl-brand--compact" : "sbl-brand"}>
-      <span className="sbl-brand__mark">SB</span>
-      <span>Softbase <b>Labs</b></span>
+      <FlaskConical aria-hidden="true" className="sbl-brand__icon" size={24} strokeWidth={2.5} />
+      <span>SOFTBASELABS</span>
     </span>
   )
 }
@@ -282,12 +331,12 @@ function Hero({ onQuote }: { onQuote: () => void }) {
 }
 
 function TrustWall() {
-  const names = [...trustedNames, ...trustedNames]
+  const logos = Array.from({ length: 6 }, () => trustedLogos).flat()
   return (
     <section aria-label="Selected Softbase Labs clients" className="sbl-trust-wall">
       <p>SELECTED WORK FOR AMBITIOUS LOCAL BUSINESSES</p>
       <div className="sbl-trust-track">
-        {names.map((name, index) => <span key={`${name}-${index}`}><Sparkles size={15} />{name}</span>)}
+        {logos.map((logo, index) => <Fragment key={`${logo.key}-${index}`}>{logo.node}</Fragment>)}
       </div>
     </section>
   )
